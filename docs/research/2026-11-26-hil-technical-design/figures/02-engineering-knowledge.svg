@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1000" viewBox="0 0 1520 1000" role="img">
+<title>工程知识增强技术路线</title>
+<desc>先审核发布，再在决策点检索。经复核的案例补充对象、工况和用途关联。</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="68" y="34" width="92" height="48" rx="8" fill="#183651"/>
+<text x="114" y="58" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">图 02</text>
+<text x="183" y="58" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="700" fill="#152D43">工程知识增强技术路线</text>
+<text x="70" y="110" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#455E72">先审核发布，再在决策点检索。经复核的案例补充对象、工况和用途关联。</text>
+<polyline points="388,222 424,222" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="424.00,222.00 410.00,228.00 410.00,216.00" fill="#66438C"/>
+<polyline points="742,222 778,222" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="778.00,222.00 764.00,228.00 764.00,216.00" fill="#66438C"/>
+<polyline points="1096,222 1132,222" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1132.00,222.00 1118.00,228.00 1118.00,216.00" fill="#66438C"/>
+<polyline points="388,445 424,445" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="424.00,445.00 410.00,451.00 410.00,439.00" fill="#66438C"/>
+<polyline points="742,445 778,445" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="778.00,445.00 764.00,451.00 764.00,439.00" fill="#66438C"/>
+<polyline points="1096,445 1132,445" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1132.00,445.00 1118.00,451.00 1118.00,439.00" fill="#66438C"/>
+<polyline points="1291,285 1291,332 583,332 583,382" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="583.00,382.00 577.00,368.00 589.00,368.00" fill="#66438C"/>
+<polyline points="583,508 583,553 229,553 229,603" fill="none" stroke="#A25422" stroke-width="3" stroke-linejoin="round" stroke-dasharray="12 8"/>
+<polygon points="229.00,603.00 223.00,589.00 235.00,589.00" fill="#A25422"/>
+<polyline points="1291,508 1291,562 704,562 704,603" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="704.00,603.00 698.00,589.00 710.00,589.00" fill="#66438C"/>
+<polyline points="1376,508 1376,603" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1376.00,603.00 1370.00,589.00 1382.00,589.00" fill="#66438C"/>
+<polyline points="704,721 704,813" fill="none" stroke="#236A5E" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="704.00,813.00 698.00,799.00 710.00,799.00" fill="#236A5E"/>
+<polyline points="1242,721 1242,762 875,762 875,813" fill="none" stroke="#236A5E" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="875.00,813.00 869.00,799.00 881.00,799.00" fill="#236A5E"/>
+<polyline points="1009,870 1068,870" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1068.00,870.00 1054.00,876.00 1054.00,864.00" fill="#66438C"/>
+<polyline points="1259,927 1259,940 42,940 42,445 70,445" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round" stroke-dasharray="12 8"/>
+<polygon points="70.00,445.00 56.00,451.00 56.00,439.00" fill="#66438C"/>
+<rect x="70" y="159" width="318" height="126" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="229.0" y="189.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">工程资料与经验</text>
+<text x="229.0" y="227.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">需求、接口和控制机理</text>
+<text x="229.0" y="259.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">历史案例和专家意见</text>
+<rect x="424" y="159" width="318" height="126" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="583.0" y="189.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">拆解为知识条目</text>
+<text x="583.0" y="227.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">事实、规则、机理与案例</text>
+<text x="583.0" y="259.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">来源、版本、前提和单位</text>
+<rect x="778" y="159" width="318" height="126" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="937.0" y="189.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">工程审核</text>
+<text x="937.0" y="227.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">核对范围、角色和出处</text>
+<text x="937.0" y="259.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">用边界样例复核规则</text>
+<rect x="1132" y="159" width="318" height="126" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="1291.0" y="189.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">发布版本与索引</text>
+<text x="1291.0" y="227.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">需求/信号编号、别名</text>
+<text x="1291.0" y="259.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">机理关系和案例键</text>
+<rect x="70" y="382" width="318" height="126" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="229.0" y="412.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">形成检索条件</text>
+<text x="229.0" y="450.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">任务、对象、版本与阶段</text>
+<text x="229.0" y="482.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">条款或症状、可用测点</text>
+<rect x="424" y="382" width="318" height="126" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="583.0" y="412.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">适用性过滤</text>
+<text x="583.0" y="450.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">排除错版本和不适用条目</text>
+<text x="583.0" y="482.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">必需条款按编号匹配</text>
+<rect x="778" y="382" width="318" height="126" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="937.0" y="412.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">补充机理与案例</text>
+<text x="937.0" y="450.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">关键词、别名及关系查询</text>
+<text x="937.0" y="482.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">按需试用语义重排</text>
+<rect x="1132" y="382" width="318" height="126" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="1291.0" y="412.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">返回知识与缺口</text>
+<text x="1291.0" y="450.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">条目、前提与原出处</text>
+<text x="1291.0" y="482.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">必需依据缺失时标记</text>
+<rect x="70" y="603" width="318" height="118" rx="12" fill="#FBF1E7" stroke="#A25422" stroke-width="2"/>
+<text x="229.0" y="645.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#A25422">缺项或冲突确认</text>
+<text x="229.0" y="683.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">交工程人员修订或补录</text>
+<rect x="508" y="603" width="392" height="118" rx="12" fill="#EAF2FB" stroke="#255685" stroke-width="2"/>
+<text x="704.0" y="629.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#255685">用于任务一</text>
+<text x="704.0" y="667.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">映射规约、场景及测点</text>
+<text x="704.0" y="699.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">检验提案能否执行</text>
+<rect x="1058" y="603" width="392" height="118" rx="12" fill="#EAF2FB" stroke="#255685" stroke-width="2"/>
+<text x="1254.0" y="629.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#255685">用于任务二</text>
+<text x="1254.0" y="667.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">匹配健康组、提出原因预期</text>
+<text x="1254.0" y="699.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">选择有区分力的证据</text>
+<rect x="421" y="813" width="588" height="114" rx="12" fill="#E8F5F1" stroke="#236A5E" stroke-width="2"/>
+<text x="715.0" y="852.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#236A5E">复核结案并建立案例关联</text>
+<text x="715.0" y="890.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">运行证据、专家判断、条目与工况用途</text>
+<rect x="1068" y="813" width="382" height="114" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="1259.0" y="853.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">后续检索使用关联</text>
+<text x="1259.0" y="891.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">同对象同工况先取案例</text>
+<rect x="808.0" y="317.74" width="244.0" height="28.519999999999982" rx="3" fill="#FFFFFF"/>
+<text x="930" y="332" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#66438C">当前批次固定的知识版</text>
+<rect x="70" y="952" width="1380" height="2" rx="0" fill="#CDD9E5"/>
+<text x="70" y="977" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#455E72">案例关联经人工复核后进入后续索引。条款与机理的内容修改按审核发布流程执行。</text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1000" viewBox="0 0 1520 1000" role="img">
+<title>模型训练与推理技术架构</title>
+<desc>知识在推理时给出当前依据，开发证据经审核后才形成可训练的监督样本。</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="68" y="34" width="92" height="48" rx="8" fill="#183651"/>
+<text x="114" y="58" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">图 08</text>
+<text x="183" y="58" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="700" fill="#152D43">模型训练与推理技术架构</text>
+<text x="70" y="110" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#455E72">知识在推理时给出当前依据，开发证据经审核后才形成可训练的监督样本。</text>
+<polyline points="388,231 424,231" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="424.00,231.00 410.00,237.00 410.00,225.00" fill="#66438C"/>
+<polyline points="742,231 778,231" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="778.00,231.00 764.00,237.00 764.00,225.00" fill="#66438C"/>
+<polyline points="1096,231 1132,231" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1132.00,231.00 1118.00,237.00 1118.00,225.00" fill="#66438C"/>
+<polyline points="388,493 424,493" fill="none" stroke="#A25422" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="424.00,493.00 410.00,499.00 410.00,487.00" fill="#A25422"/>
+<polyline points="742,493 778,493" fill="none" stroke="#A25422" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="778.00,493.00 764.00,499.00 764.00,487.00" fill="#A25422"/>
+<polyline points="1096,493 1132,493" fill="none" stroke="#A25422" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1132.00,493.00 1118.00,499.00 1118.00,487.00" fill="#A25422"/>
+<polyline points="220,331 220,297" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="220.00,297.00 226.00,311.00 214.00,311.00" fill="#66438C"/>
+<polyline points="220,393 220,429" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="220.00,429.00 214.00,415.00 226.00,415.00" fill="#66438C"/>
+<polyline points="1291,297 1291,361 583,361 583,429" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="583.00,429.00 577.00,415.00 589.00,415.00" fill="#66438C"/>
+<polyline points="583,361 388,361" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="388.00,361.00 402.00,355.00 402.00,367.00" fill="#66438C"/>
+<polyline points="1291,559 1291,721" fill="none" stroke="#A25422" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1291.00,721.00 1285.00,707.00 1297.00,707.00" fill="#A25422"/>
+<polyline points="1132,781 970,781" fill="none" stroke="#236A5E" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="970.00,781.00 984.00,775.00 984.00,787.00" fill="#236A5E"/>
+<polyline points="660,721 660,640 583,640 583,559" fill="none" stroke="#236A5E" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="583.00,559.00 589.00,573.00 577.00,573.00" fill="#236A5E"/>
+<polyline points="550,781 388,781" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round" stroke-dasharray="12 8"/>
+<polygon points="388.00,781.00 402.00,775.00 402.00,787.00" fill="#66438C"/>
+<polyline points="70,782 35,782 35,230 70,230" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round" stroke-dasharray="12 8"/>
+<polygon points="70.00,230.00 56.00,236.00 56.00,224.00" fill="#66438C"/>
+<rect x="70" y="167" width="318" height="130" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="229.0" y="199.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">开发记录与专家依据</text>
+<text x="229.0" y="237.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">案例、适用规则和失败轨迹</text>
+<text x="229.0" y="269.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">保留原始证据的引用</text>
+<rect x="424" y="167" width="318" height="130" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="583.0" y="199.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">构建监督样本</text>
+<text x="583.0" y="237.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">按源运行与对象分组</text>
+<text x="583.0" y="269.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">审查答案、证据和缺测</text>
+<rect x="778" y="167" width="318" height="130" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="937.0" y="199.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">按错误选择适配</text>
+<text x="937.0" y="237.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">检索正负例或决策 QLoRA</text>
+<text x="937.0" y="269.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">原模型作为同条件对照</text>
+<rect x="1132" y="167" width="318" height="130" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="1291.0" y="199.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">评价与版本发布</text>
+<text x="1291.0" y="237.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">冻结留出及成本测量</text>
+<text x="1291.0" y="269.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">发布达标模型/检索版本</text>
+<rect x="70" y="429" width="318" height="130" rx="12" fill="#EAF2FB" stroke="#255685" stroke-width="2"/>
+<text x="229.0" y="461.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#255685">任务上下文</text>
+<text x="229.0" y="499.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">检索当前对象条目与工具</text>
+<text x="229.0" y="531.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">加入工况或异常摘要</text>
+<rect x="424" y="429" width="318" height="130" rx="12" fill="#EAF2FB" stroke="#255685" stroke-width="2"/>
+<text x="583.0" y="461.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#255685">本地或 API 推理</text>
+<text x="583.0" y="499.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">按任务固定模型与模板</text>
+<text x="583.0" y="531.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">识别适用条件、提出动作</text>
+<rect x="778" y="429" width="318" height="130" rx="12" fill="#EAF2FB" stroke="#255685" stroke-width="2"/>
+<text x="937.0" y="461.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#255685">结构化候选动作</text>
+<text x="937.0" y="499.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">工况、假设或查询</text>
+<text x="937.0" y="531.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">携带选择理由与依据</text>
+<rect x="1132" y="429" width="318" height="130" rx="12" fill="#FBF1E7" stroke="#A25422" stroke-width="2"/>
+<text x="1291.0" y="461.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#A25422">确定性工具网关</text>
+<text x="1291.0" y="499.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">限制字段、权限与预算</text>
+<text x="1291.0" y="531.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">通过校验后执行</text>
+<rect x="70" y="331" width="318" height="62" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="229.0" y="361.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">已发布的知识与索引</text>
+<rect x="70" y="721" width="318" height="122" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="229.0" y="749.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">筛选开发轨迹</text>
+<text x="229.0" y="787.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">保留失败、证据及人工复核</text>
+<text x="229.0" y="819.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">按数据来源隔离留出</text>
+<rect x="550" y="721" width="420" height="122" rx="12" fill="#E8F5F1" stroke="#236A5E" stroke-width="2"/>
+<text x="760.0" y="747.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#236A5E">反馈加入当前上下文</text>
+<text x="760.0" y="785.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">数值、单位、窗口与错误状态</text>
+<text x="760.0" y="819.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">管理已知证据与剩余预算</text>
+<rect x="1132" y="721" width="318" height="122" rx="12" fill="#E8F5F1" stroke="#236A5E" stroke-width="2"/>
+<text x="1291.0" y="749.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#236A5E">平台与数值工具</text>
+<text x="1291.0" y="787.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">Typhoon 执行或</text>
+<text x="1291.0" y="819.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#152D43">已采集证据查询</text>
+<rect x="825.5" y="346.74" width="313.0" height="28.519999999999982" rx="3" fill="#FFFFFF"/>
+<text x="982" y="361" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#66438C">装载已评价的模型或检索版本</text>
+<rect x="1238.0" y="626.74" width="106.0" height="28.519999999999982" rx="3" fill="#FFFFFF"/>
+<text x="1291" y="641" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#A25422">受控调用</text>
+<rect x="998.0" y="740.74" width="106.0" height="28.519999999999982" rx="3" fill="#FFFFFF"/>
+<text x="1051" y="755" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#236A5E">返回证据</text>
+<rect x="70" y="952" width="1380" height="2" rx="0" fill="#CDD9E5"/>
+<text x="70" y="977" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#455E72">上为离线适配与发布，下为运行时推理与工具回调。虚线表示经筛选的开发轨迹回流。</text>
+</svg>

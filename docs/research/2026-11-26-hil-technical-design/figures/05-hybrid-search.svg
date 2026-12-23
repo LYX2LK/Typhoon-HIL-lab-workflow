@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1030" viewBox="0 0 1520 1030" role="img">
+<title>LLM 与数值优化融合搜索</title>
+<desc>外层决定试哪种场景和区域，内层消耗本批预算细化实际数值。</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="68" y="34" width="92" height="48" rx="8" fill="#183651"/>
+<text x="114" y="58" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF">图 05</text>
+<text x="183" y="58" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="700" fill="#152D43">LLM 与数值优化融合搜索</text>
+<text x="70" y="110" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#455E72">外层决定试哪种场景和区域，内层消耗本批预算细化实际数值。</text>
+<polyline points="490,239 550,239" fill="none" stroke="#66438C" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="550.00,239.00 536.00,245.00 536.00,233.00" fill="#66438C"/>
+<polyline points="970,239 1030,239" fill="none" stroke="#A25422" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1030.00,239.00 1016.00,245.00 1016.00,233.00" fill="#A25422"/>
+<polyline points="1240,302 1240,402" fill="none" stroke="#A25422" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1240.00,402.00 1234.00,388.00 1246.00,388.00" fill="#A25422"/>
+<polyline points="1030,465 970,465" fill="none" stroke="#A25422" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="970.00,465.00 984.00,459.00 984.00,471.00" fill="#A25422"/>
+<polyline points="550,465 490,465" fill="none" stroke="#236A5E" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="490.00,465.00 504.00,459.00 504.00,471.00" fill="#236A5E"/>
+<polyline points="373,527 373,577 1240,577 1240,527" fill="none" stroke="#236A5E" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1240.00,527.00 1246.00,541.00 1234.00,541.00" fill="#236A5E"/>
+<polyline points="70,472 40,472 40,743 70,743" fill="none" stroke="#236A5E" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="70.00,743.00 56.00,749.00 56.00,737.00" fill="#236A5E"/>
+<polyline points="490,742 550,742" fill="none" stroke="#236A5E" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="550.00,742.00 536.00,748.00 536.00,736.00" fill="#236A5E"/>
+<polyline points="970,742 1030,742" fill="none" stroke="#A25422" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1030.00,742.00 1016.00,748.00 1016.00,736.00" fill="#A25422"/>
+<polyline points="760,804 760,894 1486,894 1486,149 760,149 760,177" fill="none" stroke="#A25422" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="760.00,177.00 754.00,163.00 766.00,163.00" fill="#A25422"/>
+<rect x="70" y="177" width="420" height="125" rx="12" fill="#F2EEF9" stroke="#66438C" stroke-width="2"/>
+<text x="280.0" y="205.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#66438C">受约束搜索空间</text>
+<text x="280.0" y="243.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">离散事件模式 × 连续参数域</text>
+<text x="280.0" y="277.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">初始覆盖、知识与历史状态</text>
+<rect x="550" y="177" width="420" height="125" rx="12" fill="#EAF2FB" stroke="#255685" stroke-width="2"/>
+<text x="760.0" y="205.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#255685">LLM 或规则选区域</text>
+<text x="760.0" y="243.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">用见证及覆盖空缺提出假设</text>
+<text x="760.0" y="277.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">指定事件模式及可行子域</text>
+<rect x="1030" y="177" width="420" height="125" rx="12" fill="#FBF1E7" stroke="#A25422" stroke-width="2"/>
+<text x="1240.0" y="205.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#A25422">确定本批搜索范围</text>
+<text x="1240.0" y="243.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">相同子域规则、初点和配额</text>
+<text x="1240.0" y="277.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">确认合法后交给内层优化</text>
+<rect x="1030" y="402" width="420" height="125" rx="12" fill="#EAF2FB" stroke="#255685" stroke-width="2"/>
+<text x="1240.0" y="431.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#255685">内层数值选点</text>
+<text x="1240.0" y="469.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" fill="#152D43">Dual Annealing 等产生候选</text>
+<text x="1240.0" y="502.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" fill="#152D43">按网格去重，资源计数设硬限</text>
+<rect x="550" y="402" width="420" height="125" rx="12" fill="#E8F5F1" stroke="#236A5E" stroke-width="2"/>
+<text x="760.0" y="430.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#236A5E">校验、仿真与捕获</text>
+<text x="760.0" y="468.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">加载执行配置和监测信号</text>
+<text x="760.0" y="502.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">保存实际事件及数据状态</text>
+<rect x="70" y="402" width="420" height="125" rx="12" fill="#E8F5F1" stroke="#236A5E" stroke-width="2"/>
+<text x="280.0" y="430.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#236A5E">余量与见证复算</text>
+<text x="280.0" y="468.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">有效量值、违反或未判定</text>
+<text x="280.0" y="502.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">截尾与运行错误独立处理</text>
+<rect x="70" y="680" width="420" height="124" rx="12" fill="#E8F5F1" stroke="#236A5E" stroke-width="2"/>
+<text x="280.0" y="707.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#236A5E">累计本批证据</text>
+<text x="280.0" y="745.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">最小余量、响应摘要与见证</text>
+<text x="280.0" y="779.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">有效覆盖和各项成本</text>
+<rect x="550" y="680" width="420" height="124" rx="12" fill="#FBF1E7" stroke="#A25422" stroke-width="2"/>
+<text x="760.0" y="707.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#A25422">按目标检查停止</text>
+<text x="760.0" y="745.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">首个有效违反或预算用尽</text>
+<text x="760.0" y="779.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">固定覆盖预算可继续取点</text>
+<rect x="1030" y="680" width="420" height="124" rx="12" fill="#E6EEF6" stroke="#203E5D" stroke-width="2"/>
+<text x="1240.0" y="707.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#203E5D">提交搜索结果</text>
+<text x="1240.0" y="745.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">有效反例交复验</text>
+<text x="1240.0" y="779.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#152D43">无反例时报告覆盖与余量</text>
+<rect x="625.5" y="562.74" width="359.0" height="28.519999999999982" rx="3" fill="#FFFFFF"/>
+<text x="805" y="577" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#236A5E">内层依据同目标的可评分余量更新</text>
+<rect x="869.5" y="879.74" width="451.0" height="28.519999999999982" rx="3" fill="#FFFFFF"/>
+<text x="1095" y="894" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#A25422">外层在预算内结合本批结果切换或细化区域</text>
+<rect x="70" y="982" width="1380" height="2" rx="0" fill="#CDD9E5"/>
+<text x="70" y="1007" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#455E72">外层对照替换规则与 LLM，保持内层算法、初点法和配额一致。</text>
+</svg>
