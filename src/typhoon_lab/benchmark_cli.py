@@ -79,6 +79,14 @@ def dispatch(action, path, window_ms=None, expected_sha256=None):
             result['registry'] = build_registry(read(path))
         else:
             result['entries'] = validate_registry(read(path))
+    elif action == 'scenarios':
+        from .pmsm_scenarios import prepare
+        result.update(prepare(path))
+    elif action == 'calibrate':
+        from .pmsm_scenario_calibration import calibrate
+        result.update(calibrate(read(path)))
+        if result['workflow_status'] == 'incomplete':
+            result['status'] = 'failed'
     elif action == 'freeze':
         result['freeze'] = freeze(read(path))
     elif action == 'verify-freeze':

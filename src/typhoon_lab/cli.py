@@ -35,7 +35,8 @@ def _run(argv=None):
     p=sub.add_parser('pmsm-benchmark')
     p.add_argument('--action', required=True, choices=[
         'score', 'replay-search', 'replay-diagnosis', 'search', 'diagnose',
-        'build-registry', 'validate-registry', 'freeze', 'verify-freeze'])
+        'build-registry', 'validate-registry', 'freeze', 'verify-freeze',
+        'scenarios', 'calibrate'])
     p.add_argument('--input', required=True)
     p.add_argument('--window-ms', type=int)
     p.add_argument('--expected-sha256')

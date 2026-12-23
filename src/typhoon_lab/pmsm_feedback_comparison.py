@@ -30,7 +30,7 @@ class PMSMComparisonAdapter(PMSMPreviewAdapter):
                 f['kind'] != 'feedback_comparison'):
             raise ValueError('explicit comparison time and both bias values required')
         at = number(f['at_s'], 'fault.at_s', .2, c['capture']['duration_s'] - .2)
-        rpm = number(f['bias_rpm'], 'fault.bias_rpm', 0, 300)
+        rpm = Speed.validate_bias(f['bias_rpm'])
         amps = number(f['bias_a'], 'fault.bias_a', -5, 5)
         if abs(at / PERIOD - round(at / PERIOD)) > 1e-7 or (rpm and amps):
             raise ValueError('comparison requires an on-grid time and at most one active bias')

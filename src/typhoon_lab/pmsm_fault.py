@@ -25,7 +25,7 @@ class PMSMFeedbackAdapter(PMSMPreviewAdapter):
         'fault.kind': {'type': 'string', 'enum': ['speed_feedback_bias'], 'setting_stage': 'model_copy_before_compile'},
         'fault.at_s': {'type': 'number', 'unit': 's', 'minimum': .2, 'maximum_ref': 'capture.duration_s - .2',
                        'quantum_s': PERIOD, 'setting_stage': 'model_copy_before_compile'},
-        'fault.bias_rpm': {'type': 'number', 'unit': 'rpm', 'minimum': 0, 'maximum': 300,
+        'fault.bias_rpm': {'type': 'number', 'unit': 'rpm', 'minimum': -300, 'maximum': 300,
                           'setting_stage': 'model_copy_before_compile', 'limit_source': 'software_prototype_scope'},
     }
 
@@ -36,11 +36,16 @@ class PMSMFeedbackAdapter(PMSMPreviewAdapter):
         if not isinstance(fault, dict) or set(fault) != {'kind', 'at_s', 'bias_rpm'} or fault['kind'] != 'speed_feedback_bias':
             raise ValueError('explicit speed_feedback_bias definition required')
         fault['at_s'] = number(fault['at_s'], 'fault.at_s', .2, c['capture']['duration_s'] - .2)
-        fault['bias_rpm'] = number(fault['bias_rpm'], 'fault.bias_rpm', 0, 300)
+        fault['bias_rpm'] = self.validate_bias(fault['bias_rpm'])
         if abs(fault['at_s'] / PERIOD - round(fault['at_s'] / PERIOD)) > 1e-7:
             raise ValueError('fault time must be on the control grid')
         c['fault'] = fault
         return c
+
+    @classmethod
+    def validate_bias(cls, value):
+        limits = cls.fixed_fields['fault.bias_rpm']
+        return number(value, 'fault.bias_rpm', limits['minimum'], limits['maximum'])
 
     def prepare(self, api, c):
         result = super().prepare(api, c)

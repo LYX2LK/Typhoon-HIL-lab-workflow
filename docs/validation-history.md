@@ -1,5 +1,42 @@
 # 验证记录索引
 
+<a id="p1-b-complete"></a>
+## 2026-12-23 PMSM P1-B 完整标定与连续运行验证
+
+[完整任务与逐项运行目录](../results/agent-tasks/20261223-201957-p1b-complete/task.md)沿用下方两次中止前的 27 份配置和顺序，重新[冻结](../results/agent-tasks/20261223-201957-p1b-complete/freeze.json)包含新版 `runtime.py` 的代码摘要。Typhoon 2026.3 配套 Python [专项测试 14/14](../results/agent-tasks/20261223-201957-p1b-complete/startup.stderr) 通过后，[smoke](../results/20261223-202013-smoke-fff37b/verification.json) 的三点回读与复核通过。20:21–20:43（+08:00）串行运行并逐项复核，复核结束至下一项启动最短间隔 3.004 s。期间未并行运行回归。
+
+[执行账本](../results/agent-tasks/20261223-201957-p1b-complete/counts.json)共 27 次，首次执行错误、采集崩溃、会话重载和重试均为 0。27 项 `record_status=passed`，原实验 13 项 passed、14 项 failed。[正式标定](../results/agent-tasks/20261223-201957-p1b-complete/calibrate.json)为 `completed`。从最后一次实测事件起按 300 ms 窗、100 ms 限值、±50 rpm 和至少 20 ms 稳定尾段评分，15 项满足、12 项违反。[独立 CSV 复算](../results/agent-tasks/20261223-201957-p1b-complete/audit.json)逐项一致。
+
+| 场景 | 核验与评分 | P2-B 预试 |
+|---|---|---|
+| S1 三事件 4 项 | 全部满足。`late` 恢复 53.30 ms，最小搜索值 46.70 ms | 暂缓，保留为指令切换对照 |
+| S2 对照 4 项、独立复跑 2 项 | 零偏置、加载分别为 28.45、26.15 ms。−42 rpm 恢复 21.50 ms，−55 rpm 截尾违反。两组各自复现分类与波形哈希 | 满足对照和复验条件 |
+| S2 随机 12 项 | 命中 10/12（83.33%，95% Wilson 区间 55.20%–95.30%）。`draw02` 恢复 223.10 ms，另 9 次截尾。`draw07` 和 `draw09` 满足 | 两类结果均有，进入容忍边界搜索预试 |
+| S3 对照 1 项、探针 4 项 | 全部满足。零偏置恢复 25.20 ms，+5 A 后加载恢复 27.35 ms，最小搜索值 72.65 ms | 暂缓，保留为 q 轴反馈与加载耦合对照 |
+
+−42、−55 rpm 均于 0.400051 s 生效。注入指令后 100–200 ms，控制器反馈减真实转速的均值分别为 −42.000、−55.000 rpm，真实转速减参考均值分别为 +42.109、+54.914 rpm。[同工况历史正偏置](../results/agent-tasks/20261223-201957-p1b-complete/references.json)对应 −42.189、−54.933 rpm，方向相反。历史参照不计入本批样本。−42 rpm 的原实验稳态检查包含注入瞬态，首次与复跑均为 failed，按实际注入重新计时均满足。
+
+全部仿真结束后运行 `python -B -X utf8 -m unittest discover -s tests`，[439 项通过](../results/agent-tasks/20261223-201957-p1b-complete/tests.stderr)，用时 177.480 s。新增 [9 项 Mock 测试](../tests/test_runtime_startup.py)覆盖原理图释放、采集诊断、仅重载本次模型及异常留痕。真实批次未触发崩溃恢复，无法据此判定崩溃根因已消除。操作说明见[连续跑批排障](troubleshooting.md#采集不完整且停止仿真失败)。
+
+<a id="p1-b-续跑"></a>
+## 2026-12-23 PMSM P1-B 失效场景续跑（中止）
+
+Typhoon 2026.3 配套 Python 完整运行 `-B -X utf8 -m unittest discover -s tests`，[430 项全部通过](../results/agent-tasks/20261223-200544-p1b-resumed/tests.stderr)，含 20 项[新增离线测试](../tests/test_pmsm_scenarios.py)。耗时 194.340 s。
+
+[续跑任务](../results/agent-tasks/20261223-200544-p1b-resumed/task.md)沿用[前序批次](../results/agent-tasks/20261223-162847-p1b-failure-scenarios/task.md)的[冻结协议](../results/agent-tasks/20261223-200544-p1b-resumed/batch/freeze.json)，逐项核对 27 份配置和顺序。原批次在 −42 rpm 采集时出错，额外重试被已有会话拦截。恢复后的 [smoke](../results/20261223-200249-smoke-4e2a1a/) 只读复核通过。
+
+| 证据 | 原实验 / 记录复核 | D.1 固定 300 ms 窗 |
+|---|---|---|
+| [恢复探针 −42 rpm](../results/20261223-200356-pmsm_feedback_comparison-ce08e5/) | failed / passed | 0.400051 s 注入，21.50 ms 恢复，余量 78.50 ms |
+| [续跑零偏置](../results/20261223-200604-pmsm_feedback_comparison-806eda/) | passed / passed | 0.240051 s 调速，28.45 ms 恢复，余量 71.55 ms |
+| [续跑零偏置加载](../results/20261223-200744-pmsm_feedback_comparison-91b86a/run.log) | error / failed | 采集不完整，无有效评分 |
+
+[只读复算](../results/agent-tasks/20261223-200544-p1b-resumed/references.json)确认恢复探针的控制器反馈比真实速度低 42.000 rpm，注入后 100–200 ms 真实速度相对参考平均高 42.109 rpm。历史 [+42 rpm](../results/20261122-104719-pmsm_feedback_comparison-509eae/) 对应 −42.189 rpm，35.05 ms 恢复。[+55 rpm](../results/20261122-104427-pmsm_feedback_comparison-e1faab/) 为截尾未恢复。原实验的调速后评价段包含偏置注入瞬态，D.1 从实测注入开始重新计时。恢复探针与历史正偏置均不计入正式复跑或随机样本。
+
+续跑首项波形与前序零偏置记录的 SHA-256 一致。第二项配置与[前序加载对照](../results/20261223-163614-pmsm_feedback_comparison-a14030/)一致，前序恢复时间为 26.15 ms。此次在 20:08:23 采集失败，停止返回错误码 3，会话仍报告运行中且读取时间报错误码 2。按暂停条件保留现场。[本批账本](../results/agent-tasks/20261223-200544-p1b-resumed/batch/partial.json)共 2 次执行，1 次有效对照、1 次执行错误。未执行 −42/−55 rpm 正式复验。S2 独立随机样本完成 0/12，命中率、95% Wilson 区间及两类违反数均待测。S1、S3 未运行，最小搜索值未知。
+
+按[场景分工](pmsm-research.md#p1-b-失效场景与难度标定)，S1 研究未稳定时的指令切换，S3 研究 q 轴偏置与加载耦合，两者需取得可复现反例后再评估搜索用途。S2 须通过正常对照，复现一组满足和一组违反，并在 12 个有效随机样本中同时观察到两类结果，才进入 P2-B 预试。当前均暂缓。
+
 ## 2026-12-23 工程知识与机理路径 P1-A
 
 使用 Typhoon 2026.3 配套 Python 3.11.4，`PYTHONPATH` 指向项目 `src`。运行 `python.exe -B -X utf8 -m unittest discover -s tests`，改动前 `Ran 390 tests in 152.153s`，改动后 `Ran 410 tests in 146.401s`，两次均为 `OK`，返回码 0。新增 [20 项离线测试](../tests/test_knowledge.py) 覆盖结构与引用、适用性、检索、路径、缺测、快照与 P0 冻结，以及真实启动器正常和异常回包。

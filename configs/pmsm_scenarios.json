@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "template": "configs/pmsm_comparison/normal.json",
+  "seed": 20261223,
+  "random_samples": 12,
+  "S1": {
+    "initial_rpm": 300,
+    "accelerate_ms": 240,
+    "fields": ["peak_rpm", "load_mNm", "to_load_ms", "to_brake_ms", "final_rpm"],
+    "axes": [[2700, 3000], [80, 100], [2, 5, 10, 15], [2, 5, 10, 15], [0, 100, 300]],
+    "probes": {
+      "rush": [3000, 100, 2, 2, 0],
+      "short": [2700, 80, 5, 5, 100],
+      "brake": [3000, 100, 10, 5, 300],
+      "late": [3000, 100, 15, 15, 0]
+    }
+  },
+  "feedback": {
+    "initial_rpm": 1550,
+    "speed_ms": 240,
+    "load_ms": 280,
+    "fields": ["target_rpm", "load_mNm", "inject_ms", "bias"],
+    "axes": [[600, 1200, 2110, 2700], [10, 60, 100], [260, 300, 340, 400]]
+  },
+  "S2": {
+    "bias_field": "bias_rpm",
+    "bias_axis": [-60, -55, -50, -45, -42, -35, 0, 35, 42, 45, 50, 55, 60],
+    "controls": {
+      "zero": [2110, 10, 400, 0],
+      "loaded": [2110, 100, 400, 0],
+      "minus42": [2110, 10, 400, -42],
+      "minus55": [2110, 10, 400, -55]
+    },
+    "retest": ["minus42", "minus55"]
+  },
+  "S3": {
+    "bias_field": "bias_a",
+    "bias_axis": [-5, -4.5, 0, 4.5, 5],
+    "controls": {"normal": [2700, 100, 260, 0]},
+    "probes": {
+      "positive": [2700, 100, 260, 5],
+      "negative": [2700, 100, 260, -5],
+      "down_positive": [600, 100, 300, 4.5],
+      "down_negative": [600, 100, 300, -4.5]
+    }
+  }
+}
