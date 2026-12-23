@@ -29,6 +29,8 @@ def resolve_project_file(value):
 def _run(argv=None):
     parser=argparse.ArgumentParser(description="Typhoon Virtual HIL teaching workflow")
     sub=parser.add_subparsers(dest="command",required=True)
+    from .knowledge_cli import register
+    register(sub)
     for name in ["doctor","smoke","prepare-models"]: sub.add_parser(name)
     p=sub.add_parser('pmsm-benchmark')
     p.add_argument('--action', required=True, choices=[
@@ -126,6 +128,10 @@ def _run(argv=None):
     args=parser.parse_args(argv)
     path=None;manifest=None
     try:
+        if args.command=='knowledge':
+            from .knowledge_cli import dispatch
+            _publish({'status':'passed', **dispatch(args)})
+            return 0
         if args.command=='pmsm-benchmark':
             from .benchmark_cli import dispatch
             result=dispatch(args.action, resolve_project_file(args.input), args.window_ms, args.expected_sha256)

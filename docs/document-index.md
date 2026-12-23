@@ -21,6 +21,7 @@
 | 任务 | [Agent 工作流](agent-workflow.md) | 用自然语言提出实验任务并核对结果 |
 | 需求 | [水泵控制器需求](pump-hil-intake.md) | 查该专题的材料、缺口和接入准备 |
 | 接入 | [寄送控制板接口与 LIN](tle9877-hil-intake.md) | 查本次控制板引线、PMSM 参数、LIN/PWM 协议及剩余联调条件 |
+| 研发 | [工程知识检索与机理路径](engineering-knowledge.md) | 核对对象版本、出处和适用条件，生成 PMSM 配对测试，查反馈偏置及样机未决案例的区分测点，冻结知识快照 |
 | 实验 | [样机软件准备](tle9877-software-preparation.md) | 执行参数/接口检查、LIN 离线编解码和 PMSM 软件预演 |
 | 实验 | [样机图形界面预演](tle9877-gui-practice.md) | 从 9 V 练习模型和现成面板开始，亲手调速、施加负载、触发采集和判读 |
 | 教学 | [TI LaunchPad PMSM C-HIL 中文实训](beginner/08-ti-launchpad-chil.md) | 读懂官方模型、六路外部驱动、电流与编码器反馈、SCADA 复现和自动测试判据 |

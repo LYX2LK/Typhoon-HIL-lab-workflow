@@ -1,5 +1,13 @@
 # 验证记录索引
 
+## 2026-12-23 工程知识与机理路径 P1-A
+
+使用 Typhoon 2026.3 配套 Python 3.11.4，`PYTHONPATH` 指向项目 `src`。运行 `python.exe -B -X utf8 -m unittest discover -s tests`，改动前 `Ran 390 tests in 152.153s`，改动后 `Ran 410 tests in 146.401s`，两次均为 `OK`，返回码 0。新增 [20 项离线测试](../tests/test_knowledge.py) 覆盖结构与引用、适用性、检索、路径、缺测、快照与 P0 冻结，以及真实启动器正常和异常回包。
+
+按[使用说明](engineering-knowledge.md)从项目根目录调用 `lab.ps1 knowledge` 五项操作，核对 JSON v1 信封。校验得到 27 条事实、2 条规约、24 条机理边和 4 条案例。`0xA6` 首项为 `t.control`，“速度反馈偏置”首项为 `p.case_speed`，两路排名均为 1。调速与加载在 `net_torque` 汇合。隐藏控制器速度后正常加载与速度偏置保留未决。12 月 17 日三路下管脉冲对应五个候选，均未决。
+
+按对象、任务及已登记条件的全部子集检查 12 份快照，引用完整，摘要复算一致。PMSM 双反馈有效窗诊断快照含 21 条，交换条件顺序后 SHA-256 均为 `c3409f6366f103cd3164568702a282e40c40f061c4e39bb3df909e97489a312a`。对下节 +42 与 +55 rpm 两份旧记录调用 `verify_run(write=False)`，记录状态均为 `passed`，原性能状态均为 `failed`。本次未新增仿真、外部模型调用或实体试验。
+
 ## 2026-12-23 PMSM 3.8 离线基准
 
 Typhoon 2026.3 配套 Python 3.11.4，`PYTHONPATH` 指向项目 `src`。2026-12-23 15:43:54 至 15:46:32（+08:00）运行 `python.exe -B -X utf8 -m unittest discover -s tests`，返回码 0，`Ran 390 tests in 156.500s`，`OK`。原有 368 项与新增 22 项全部通过。本地无历史目录时，4 项历史测试按目录分别跳过。

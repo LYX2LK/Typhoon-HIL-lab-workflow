@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "objects", "sources", "facts", "specs", "mechanisms", "cases"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "objects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pmsm_virtual_hil", "tle9877_prototype"],
+      "properties": {"pmsm_virtual_hil": {"$ref": "#/$defs/object"}, "tle9877_prototype": {"$ref": "#/$defs/object"}}
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z_]+$"},
+      "additionalProperties": {"$ref": "#/$defs/text"}
+    },
+    "facts": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/fact"}},
+    "specs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/spec"}},
+    "mechanisms": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/mechanism"}},
+    "cases": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/case"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "^\\S(?:.*\\S)?$"},
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["versions", "conditions", "nodes"],
+      "properties": {
+        "versions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "conditions": {"type": "array", "minItems": 0, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "nodes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}}
+      }
+    },
+    "entry": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "kind": {"$ref": "#/$defs/text"},
+        "object_id": {"enum": ["pmsm_virtual_hil", "tle9877_prototype"]},
+        "object_version": {"$ref": "#/$defs/text"},
+        "applicable_conditions": {"type": "array", "minItems": 0, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "signals": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "source_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z_]+#\\S.*$"}},
+        "evidence_level": {
+          "enum": [
+            "model_fact",
+            "protocol_fact",
+            "datasheet_fact",
+            "field_observation",
+            "verified_experiment",
+            "engineering_hypothesis",
+            "unknown"
+          ]
+        },
+        "review_status": {"enum": ["approved", "draft", "unresolved", "rejected"]},
+        "tasks": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["test", "diagnosis"]}},
+        "summary": {"$ref": "#/$defs/text"},
+        "knowledge_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}}
+      },
+      "required": [
+        "id",
+        "kind",
+        "object_id",
+        "object_version",
+        "applicable_conditions",
+        "signals",
+        "source_refs",
+        "evidence_level",
+        "review_status",
+        "tasks",
+        "summary"
+      ]
+    },
+    "quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit"],
+      "properties": {"value": {"type": "number"}, "unit": {"$ref": "#/$defs/text"}}
+    },
+    "fact": {
+      "allOf": [{"$ref": "#/$defs/entry"}],
+      "type": "object",
+      "unevaluatedProperties": false,
+      "properties": {
+        "kind": {"const": "fact"},
+        "unit": {"$ref": "#/$defs/text"},
+        "value": {"type": "number"},
+        "aliases": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}}
+      },
+      "required": ["unit"]
+    },
+    "spec": {
+      "allOf": [{"$ref": "#/$defs/entry"}],
+      "type": "object",
+      "unevaluatedProperties": false,
+      "properties": {
+        "kind": {"const": "spec"},
+        "condition": {"$ref": "#/$defs/text"},
+        "trigger": {"$ref": "#/$defs/text"},
+        "response": {"$ref": "#/$defs/text"},
+        "deadline": {"oneOf": [{"$ref": "#/$defs/quantity"},{"const": "unknown"}]},
+        "exceptions": {"type": "array", "minItems": 0, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "confirmed_prerequisites": {"type": "array", "minItems": 0, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "clarifications": {"type": "array", "minItems": 0, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "parameters": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/quantity"}},
+        "target": {"$ref": "#/$defs/text"}
+      },
+      "required": [
+        "condition",
+        "trigger",
+        "response",
+        "deadline",
+        "exceptions",
+        "confirmed_prerequisites",
+        "clarifications",
+        "target"
+      ]
+    },
+    "mechanism": {
+      "allOf": [{"$ref": "#/$defs/entry"}],
+      "type": "object",
+      "unevaluatedProperties": false,
+      "properties": {
+        "kind": {"const": "mechanism"},
+        "source": {"$ref": "#/$defs/text"},
+        "target": {"$ref": "#/$defs/text"},
+        "action": {"enum": ["physical", "control_feedback", "measurement", "state_trigger"]},
+        "prediction": {"$ref": "#/$defs/text"},
+        "window": {"$ref": "#/$defs/text"},
+        "independent_observations": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "falsifiers": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "unknowns": {"type": "array", "minItems": 0, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "allowed_input": {"type": "boolean"},
+        "exclusive_group": {"$ref": "#/$defs/text"},
+        "candidate": {"type": "boolean"}
+      },
+      "required": ["source", "target", "action", "prediction", "window", "independent_observations", "falsifiers", "unknowns"]
+    },
+    "case": {
+      "allOf": [{"$ref": "#/$defs/entry"}],
+      "type": "object",
+      "unevaluatedProperties": false,
+      "properties": {
+        "kind": {"const": "case"},
+        "knowledge_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "conclusion": {"enum": ["verified", "unresolved"]},
+        "missing_observations": {"type": "array", "minItems": 0, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "review_basis": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "requests": {"type": "array", "minItems": 0, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "anchor_id": {"$ref": "#/$defs/text"},
+        "required_observations": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "signature": {"type": "object", "minProperties": 1, "additionalProperties": {"enum": ["inside", "outside", "unknown"]}}
+      },
+      "required": ["knowledge_ids", "conclusion", "missing_observations", "review_basis", "requests"]
+    }
+  }
+}
