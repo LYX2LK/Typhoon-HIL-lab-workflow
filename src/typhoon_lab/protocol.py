@@ -11,7 +11,7 @@ COMMANDS = ('analyze-field-data', 'verify-field-data', 'check-tle9877', 'lin-enc
             'analyze-boost', 'plan-boost', 'execute-boost-plan', 'verify-boost-ai', 'demo-boost','agent','verify-agent','agent-boost','verify-boost-agent')
 
 
-COMMANDS += ('pmsm-research','pmsm-diagnosis','pmsm-measured')
+COMMANDS += ('pmsm-research','pmsm-diagnosis','pmsm-measured','pmsm-benchmark')
 
 
 def command_name(argv):
@@ -91,6 +91,8 @@ def decorate(command, result, argv, project, failure=None):
     for p in result.get('files', []):
         artifacts[Path(p).name] = str(p)
     error = failure
+    if command == 'pmsm-benchmark':
+        return response(command, result, record_status=result.get('record_status'), error=error)
     if command == 'pmsm-measured' and 'query' in result:
         # The bounded query response must not enumerate evaluator/source filenames.
         artifacts = {}

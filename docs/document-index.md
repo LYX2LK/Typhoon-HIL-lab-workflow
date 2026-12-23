@@ -35,7 +35,7 @@
 | 规划 | [路线图](roadmap.md) | 查建设方向、优先级和扩展条件 |
 | 选型 | [面向电机 HIL 的智能测试生成与数据分析技术方案（v3.8，2026-12-02）](research/2026-12-02-hil-technical-selection-v38/技术选型方案_3.8.md) | 当前最新完整方案：四模块路线、双后端工程架构、五步联调、迁移分级、模型选型与附录 A–E 核对表（原 Word 归档于工作区 `outputs/技术选型方案_3.8修订交付/`） |
 | 选型（简版） | [2026-11-26 技术方案](research/2026-11-26-hil-technical-design/技术方案.md)、[资源与可行性审查](research/2026-11-26-hil-technical-design/资源与可行性审查.md)、[图集与验收](research/2026-11-26-hil-technical-design/图集与验收.md) | 保留仓库证据链接与论文 URL 的 11-26 精简研究方案及单人工作量核算 |
-| 研发 | [搜索与诊断执行安排](research/2026-11-11-hil-ai-selection/execution-plan.md)、[PMSM 搜索与诊断研究命令](pmsm-research.md) | 运行真实反馈搜索、历史索引、反馈故障核验、诊断查询更新与反馈理解复查 |
+| 研发 | [搜索与诊断执行安排](research/2026-11-11-hil-ai-selection/execution-plan.md)、[PMSM 搜索与诊断研究命令](pmsm-research.md)、[3.8 离线基准](pmsm-research.md#38-离线基准与复算) | 运行真实反馈搜索、历史索引、反馈故障核验、诊断查询更新与反馈理解复查，复算历史记录、登记数据与冻结协议 |
 | 数据 | [PMSM 样例来源与生成机制](pmsm-case-generation.md)、[实测通道与工况参照](pmsm-measured.md)、[公开来源状态](../configs/pmsm_case_sources.json) | 按工况、机制、来源和观测条件准备实测与仿真样例，追溯接入状态与划分依据 |
 | 选型（历史） | [2026-11-11 技术选型](research/2026-11-11-hil-ai-selection/technical-selection.md)、[讨论稿](research/2026-11-11-hil-ai-selection/discussion-brief.md)、[工程与实验附录](research/2026-11-11-hil-ai-selection/implementation-reference.md) | 早期选型基线，供追溯方法演变、评分、接口示例与历史工作量 |
 | 调研 | [大模型方法深化调研（2026-11-13）](research/2026-11-13-llm-method-deepening/research-report.md) | 查 LLAMBO、BoxLM、BMD、信息增益训练和 DiagLLM 的机制、来源、适用条件与方案取舍 |

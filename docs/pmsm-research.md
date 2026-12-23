@@ -2,6 +2,65 @@
 
 本文面向研究开发与实验人员，说明如何从现有软件案例开展真实反馈搜索、整理开发参照、核验闭环故障，并运行基于观测的诊断查询与证据更新。工作安排见[执行计划](research/2026-11-11-hil-ai-selection/execution-plan.md)，研究主张与正式比较条件见[技术方案](research/2026-11-11-hil-ai-selection/technical-selection.md)。
 
+## 3.8 离线基准与复算
+
+研究人员可用 `pmsm-benchmark` 核对既有软件运行、准备下一轮输入或冻结方案。命令只读项目内文件，结果写到标准输出。所有路径相对于项目根目录。下面的路径对应本机可选的开发记录。
+
+```powershell
+$task = 'results/agent-tasks/20261122-101054-pmsm-method-comparison-de89'
+.\lab.ps1 pmsm-benchmark --action replay-search --input "$task/search" --json
+.\lab.ps1 pmsm-benchmark --action replay-diagnosis --input "$task/diagnosis-fresh-r3" --json
+.\lab.ps1 pmsm-benchmark --action score --input results/20261122-104719-pmsm_feedback_comparison-509eae --window-ms 300 --json
+```
+
+**读数。** `score` 先调用只读复核。查看 `record_status` 判断记录一致性，查看 `result.source_experiment_status` 判断原实验表现。研究命令的 `experiment_status` 为空。新判据见 `result.score`，按[方案附录 D.1](research/2026-12-02-hil-technical-selection-v38/技术选型方案_3.8.md)从末次实际命令或核验注入开始计时。双路径汇总与分支只计一次，零偏置对照无注入事件。
+
+固定窗默认 300 ms，端点均取采样点。速度误差绝对值不超过 50 rpm 且持续至窗末至少 20 ms 才记恢复。时间差取到 10⁻⁹ ms，转速换算在边界留 10⁻¹⁰ rpm 的浮点容差。
+
+| 分类 | 搜索值与判定 |
+|---|---|
+| `recovered` | 100 ms 减实测恢复时间，恰好 100 ms 达标，超过才违反 |
+| `censored_unrecovered` | 搜索值为 100 − (W − 20) ms，精确余量为空。W 为 120 ms 时零值仍违反 |
+| `insufficient_horizon` | W 小于 120 ms 或采样未覆盖预定 W，不缩窗 |
+| `event_not_applied` | 计划事件缺失或未核验生效 |
+| `invalid_record` | 记录不一致、数值或采样异常等 |
+
+后三类不参与反例计数。相同搜索值可用 `search_rank` 优先选择超容差积分较大者。积分采用固定窗内逐点超出容差部分的梯形积分，单位 rpm·s。规则选区使用该排序，退火的标量目标保留主值。历史六臂回放沿用 `derive` 的原窗口、普通事件与 IAE 定义，逐条比对源摘要、配置、选点、CSV 独立复算和原汇总。四臂回放支持 `diagnosis-history-r3` 与 `diagnosis-fresh-r3`，对照匿名输入、历史应答、状态和统计。耗时沿用归档值。回放匹配允许保留当时的错误和未决结果。
+
+### 受控运行
+
+用 `--action search` 或 `--action diagnose`，将 `--input` 指向以下对应结构的 JSON 文件。程序按顺序消费 `runs` 和 `answers`。缺输入时返回 `workflow_status=pending`，`configuration` 给出下一次所需配置，`answer_for` 给出下一轮开放观测。向原文件追加已有运行目录或答复，再次调用即可确定性重放。工具不会启动仿真或访问模型服务。
+
+```json
+{"arm":"llm","budget":6,"seed":20261122,"runs":[],"answers":[{"target_rpm":900,"signed_gap_ms":0,"reason":"同步对照"}]}
+```
+
+策略可选 `random`、`sobol`、`annealing`、`llm`、`rule_annealing`、`llm_annealing`。混合方法分两轮，模型选区答复含 `mode`、`rpm_bounds` 和 `reason`。负间隔表示先加载。仅配置匹配且复核一致的有效结果贡献九格覆盖。重复网格点复用评价，未用满预算或无效结果单列。程序接口 `Search` 接收评价与提案回调，`ExecutionLedger` 由同一调度进程共享，以实际运行 ID 去重，开发与复验分配独立，执行错误占用所属额度。性能失败和记录一致可以同时成立。
+
+```json
+{"arm":"adaptive","run":"results/20261122-104719-pmsm_feedback_comparison-509eae","hidden":["controller_speed_rpm"],"answers":[]}
+```
+
+诊断限双反馈软件模型及单机制假设。`fixed`、`adaptive` 使用规则，`direct`、`hypothesis` 接收离线答复。每题最多三次查询。查询答复含 `action=query`、`query` 和 `reason`，结束答复含 `action=finish`、`decision`、`evidence_ids` 和 `reason`。假设臂另给 `hypotheses`，查询前用 `predictions` 对两个相容机制分别预测带内和带外。证据不足时保留 `U`。
+
+### 登记与冻结
+
+`build-registry` 输入为条目数组。按[登记表结构](../configs/research-registry.schema.json)填写，摘要由程序计算。软件运行填目录，公开实测与诊断题填文件。诊断题用 `parent_id` 关联原始条目并继承根 ID、配置族、复跑标记与划分。保存 `result.registry` 供 `validate-registry` 重读核验。
+
+```json
+[{"id":"bias42","kind":"software_run","source":"results/20261122-104719-pmsm_feedback_comparison-509eae","config_family":"feedback-42","acquisition_id":"509eae","deterministic_rerun":false,"split":"replay_only"}]
+```
+
+同一采集根、同一来源文件内容或相同软件配置摘要不得跨 `dev`、`calibration`、`holdout`、`replay_only`。族中有确定性复跑时全族同划分。重新导出、裁剪与缺测派生必须沿用采集根，登记人负责确认这些来源关系。
+
+```powershell
+$result = .\lab.ps1 pmsm-benchmark --action freeze --input configs/pmsm-benchmark.example.json --json | ConvertFrom-Json
+$result.result.freeze | ConvertTo-Json -Depth 20 | Out-File -Encoding UTF8 -NoClobber configs/my-freeze.json
+.\lab.ps1 pmsm-benchmark --action verify-freeze --input configs/my-freeze.json --expected-sha256 $result.result.freeze.protocol_sha256 --json
+```
+
+[H2 示例](../configs/pmsm-benchmark.example.json)可改为 H1～H4 的实验定义。冻结前列全场景、方法、判据、指标、知识与模型版本、预算、种子、开放观测、权限、实现和配置文件，正式比较把已核验登记表也列入 `configs`。妥善独立保留初始协议摘要。核验会重读声明的文件并重算摘要。协议描述允许范围，具体任务仍由调用方按协议分配权限和预算。示例未授权任何在线执行。
+
 ## 模型反馈搜索
 
 在项目根目录执行，输出目录每次使用一个新路径：

@@ -1,5 +1,18 @@
 # 验证记录索引
 
+## 2026-12-23 PMSM 3.8 离线基准
+
+Typhoon 2026.3 配套 Python 3.11.4，`PYTHONPATH` 指向项目 `src`。2026-12-23 15:43:54 至 15:46:32（+08:00）运行 `python.exe -B -X utf8 -m unittest discover -s tests`，返回码 0，`Ran 390 tests in 156.500s`，`OK`。原有 368 项与新增 22 项全部通过。本地无历史目录时，4 项历史测试按目录分别跳过。
+
+从项目根目录用 [pmsm-benchmark](pmsm-research.md#38-离线基准与复算) 只读回放 [11 月 22 日开发记录](../results/agent-tasks/20261122-101054-pmsm-method-comparison-de89/)。六种策略重新选点，36/36 条记录的原余量、IAE、截尾、观察时长及独立检查均匹配，各臂九格覆盖与下表一致。覆盖和搜索共关联 36 次执行。四臂诊断 `diagnosis-history-r3`、`diagnosis-fresh-r3` 各 32/32 个结果与历史一致，保留假设臂分别 5、6 个错误。未新增仿真或模型调用。
+
+两条软件运行的旧记录均复核一致，原实验性能均为 `failed`。新评分从反馈注入 0.400051 s 开始，固定 300 ms，各含 30,001 点。另从 CSV 的 `FeedbackBias_rad_s` 首个非零变化逐点核对，恢复分类一致，超容差积分差小于 10⁻¹³ rpm·s。
+
+| 原始波形 | 恢复时间 | 精确余量 | 搜索值 | 超容差积分（rpm·s） |
+|---|---:|---:|---:|---:|
+| [+42 rpm](../results/20261122-104719-pmsm_feedback_comparison-509eae/waveforms.csv) | 35.05 ms | 64.95 ms | 64.95 ms | 0.106149 |
+| [+55 rpm](../results/20261122-104427-pmsm_feedback_comparison-e1faab/waveforms.csv) | 截尾 | 未知 | −180 ms | 1.745397 |
+
 ## 2026-11-22 PMSM 诊断证据选择、搜索对照及跨台架回放
 
 ### 减速加载搜索

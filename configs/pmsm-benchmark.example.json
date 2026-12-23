@@ -1,0 +1,19 @@
+{
+  "hypothesis": "H2",
+  "scenario": "PMSM software pilot, 1800 to 600-1200 rpm, 0.06 Nm, signed gap -40..40 ms, fixed 300 ms",
+  "versions": {
+    "criteria": "software-100ms-50rpm-20ms-v1",
+    "metrics": "3.8-D.1-v1",
+    "knowledge": "none",
+    "model": "pmsm_software_preview-v2"
+  },
+  "algorithms": ["random", "sobol"],
+  "budget": {"development": 12, "retest": 2},
+  "seeds": [20261122],
+  "observations": ["MechanicalSpeed_rad_s", "Reference_rad_s", "events"],
+  "permissions": ["propose"],
+  "code": ["src/typhoon_lab/pmsm_search_trial.py", "src/typhoon_lab/pmsm_scoring.py",
+           "src/typhoon_lab/pmsm_research.py", "src/typhoon_lab/research_benchmark.py",
+           "src/typhoon_lab/pmsm_trial.py"],
+  "configs": ["configs/pmsm_search_pilot.json", "configs/pmsm_interaction/simultaneous.json"]
+}

@@ -30,6 +30,13 @@ def _run(argv=None):
     parser=argparse.ArgumentParser(description="Typhoon Virtual HIL teaching workflow")
     sub=parser.add_subparsers(dest="command",required=True)
     for name in ["doctor","smoke","prepare-models"]: sub.add_parser(name)
+    p=sub.add_parser('pmsm-benchmark')
+    p.add_argument('--action', required=True, choices=[
+        'score', 'replay-search', 'replay-diagnosis', 'search', 'diagnose',
+        'build-registry', 'validate-registry', 'freeze', 'verify-freeze'])
+    p.add_argument('--input', required=True)
+    p.add_argument('--window-ms', type=int)
+    p.add_argument('--expected-sha256')
     p=sub.add_parser('pmsm-measured')
     p.add_argument('--action',choices=['prepare','query','verify'],required=True)
     p.add_argument('--output-dir',required=True)
@@ -119,6 +126,11 @@ def _run(argv=None):
     args=parser.parse_args(argv)
     path=None;manifest=None
     try:
+        if args.command=='pmsm-benchmark':
+            from .benchmark_cli import dispatch
+            result=dispatch(args.action, resolve_project_file(args.input), args.window_ms, args.expected_sha256)
+            _publish(result)
+            return 0 if result['status']=='passed' else 1
         if args.command=='pmsm-measured':
             from .pmsm_measured import prepare_measured,query_measured,verify_measured
             output=resolve_project_file(args.output_dir)
