@@ -1,8 +1,10 @@
 """Execute supported models on Virtual HIL and preserve real data."""
 from copy import deepcopy
+from contextlib import contextmanager
 from importlib.metadata import version
 from pathlib import Path
 import json
+import logging
 import math
 import os
 import shutil
@@ -65,19 +67,36 @@ def component_values(api):
     return get_adapter("rlc_filter").inspect_parameters(api)
 
 
+@contextmanager
+def _schematic(api, path, step, issues=None):
+    require(api.load(filename=str(path)), step)
+    try:
+        yield
+    finally:
+        try:
+            close = getattr(api, "close_model", None)
+            if close is not None:
+                close()
+        except Exception as exc:
+            if issues is None:
+                logging.getLogger(__name__).warning("close_model: %s", exc)
+            else:
+                issues.append(f"close_model: {exc}")
+
+
 def inspect_model(model_id="rlc_filter"):
     from .adapters import get_adapter
     adapter=get_adapter(model_id)
     api,_=api_modules()
     path=PROJECT/"models"/f"{getattr(adapter, 'source_model_id', model_id)}.tse"
-    require(api.load(filename=str(path)),"load model for inspection")
-    result={"model":model_id,"source_model":str(path),"source_sha256":sha256(path),
-            "circuit":adapter.inspect_parameters(api),
-            "model_settings":{k:api.get_model_property_value(k) for k in
-                              ["hil_device","hil_configuration_id","simulation_time_step"]},
-            "components":[api.get_name(x) for x in api.get_items()],
-            "capture_signals":list(adapter.signals),"units":adapter.units,"per_run_changes":adapter.changes,
-            "scope":"schematic inspection; compilation and simulation are separate checks"}
+    with _schematic(api,path,"load model for inspection"):
+        result={"model":model_id,"source_model":str(path),"source_sha256":sha256(path),
+                "circuit":adapter.inspect_parameters(api),
+                "model_settings":{k:api.get_model_property_value(k) for k in
+                                  ["hil_device","hil_configuration_id","simulation_time_step"]},
+                "components":[api.get_name(x) for x in api.get_items()],
+                "capture_signals":list(adapter.signals),"units":adapter.units,"per_run_changes":adapter.changes,
+                "scope":"schematic inspection; compilation and simulation are separate checks"}
     write_json(RESULTS/("inspection.json" if model_id=="rlc_filter" else f"inspection_{model_id}.json"),result)
     return result
 
@@ -108,21 +127,52 @@ def no_active_simulation(hil):
     if hil.is_simulation_running() is True:
         raise RuntimeError("the API session already has a running simulation; stop it before a teaching run")
 
-def cleanup(hil,started,capturing,run_dir):
-    problems=[]
+def _recover_session(hil, cpd, run_dir, manifest):
+    """Only reload this run's compiled model after a failed stop. Never restart."""
+    if not cpd or hil.is_simulation_running() is not True:
+        return
+    loaded = hil.get_model_file_path()
+    expected = Path(cpd).resolve()
+    if (not isinstance(loaded, str) or not Path(loaded).is_absolute()
+            or not expected.is_relative_to(Path(run_dir).resolve())
+            or expected.suffix.lower() != ".cpd" or Path(loaded).resolve() != expected):
+        note(run_dir, f"Skipped recovery: cannot confirm model ownership ({loaded!r})")
+        return
+    recovery = {"loaded_model": loaded, "reload_result": None, "running_after": None}
+    manifest["session_recovery"] = recovery
+    try:
+        recovery["reload_result"] = hil.load_model(file=str(cpd), vhil_device=True)
+    except Exception as exc:
+        recovery["reload_error"] = str(exc)
+    try:
+        recovery["running_after"] = hil.is_simulation_running()
+    except Exception as exc:
+        recovery["running_error"] = str(exc)
+    note(run_dir, "Session recovery: " + json.dumps(recovery, ensure_ascii=False))
+
+
+def cleanup(hil,started,capturing,run_dir,*,cpd=None,manifest=None):
+    problems=[] if manifest is None else manifest.setdefault("cleanup_issues", [])
     if capturing:
         try:
             if hil.stop_capture() is False: problems.append("stop_capture returned False")
         except Exception as exc: problems.append(f"stop_capture: {exc}")
     if started:
         try: require(hil.stop_simulation(),"stop simulation")
-        except Exception as exc: problems.append(f"stop_simulation: {exc}")
+        except Exception as exc:
+            problems.append(f"stop_simulation: {exc}")
+            if manifest is not None and cpd:
+                try:
+                    _recover_session(hil, cpd, run_dir, manifest)
+                except Exception as recovery_error:
+                    problems.append(f"session recovery: {recovery_error}")
     if problems: note(run_dir,"Cleanup issues: "+"; ".join(problems))
     return problems
 
 def execute_smoke(run_dir):
     manifest={"schema_version":1,"kind":"smoke","backend":"virtual_hil","started_at":now(),"status":"error"}
-    api=hil=None;started=False
+    api=hil=cpd=None;started=False
+    manifest["cleanup_issues"]=[]
     try:
         api,hil=api_modules()
         manifest["environment"]=environment()
@@ -130,9 +180,9 @@ def execute_smoke(run_dir):
         no_active_simulation(hil)
         model_path,origin=source_copy(run_dir,smoke=True)
         manifest["model_origin"]=origin
-        require(api.load(filename=str(model_path)),"load loopback model")
-        require(api.compile(),"compile loopback model")
-        cpd=api.get_compiled_model_file(str(model_path))
+        with _schematic(api,model_path,"load loopback model",manifest["cleanup_issues"]):
+            require(api.compile(),"compile loopback model")
+            cpd=api.get_compiled_model_file(str(model_path))
         require(hil.load_model(file=cpd,vhil_device=True),"load Virtual HIL")
         require(hil.start_simulation(),"start loopback")
         started=True
@@ -151,7 +201,8 @@ def execute_smoke(run_dir):
         manifest["error"]=f"{type(exc).__name__}: {exc}"
         note(run_dir,traceback.format_exc())
     finally:
-        manifest["cleanup_issues"]=cleanup(hil,started,False,run_dir) if hil is not None else []
+        if hil is not None:
+            cleanup(hil,started,False,run_dir,cpd=cpd,manifest=manifest)
         if manifest["cleanup_issues"]: manifest["status"]="error"
     note(run_dir,f"Smoke completed: {manifest['status']}")
     finalize(run_dir,manifest)
@@ -165,7 +216,8 @@ def execute_case(run_dir,config):
               "configuration_schema_version":config["schema_version"],
               "analysis_method_version":require_analysis_method_version("run",adapter.model_id),
               "started_at":now(),"status":"error"}
-    api=hil=None;write_report=None;started=capturing=False
+    api=hil=cpd=None;write_report=None;started=capturing=False
+    manifest["cleanup_issues"]=[]
     try:
         write_json(Path(run_dir)/"config.json",config)
         if records_events(adapter,config):
@@ -178,14 +230,14 @@ def execute_case(run_dir,config):
         no_active_simulation(hil)
         model_path,origin=source_copy(run_dir,model_id=getattr(adapter,'source_model_id',adapter.model_id))
         manifest["model_origin"]=origin
-        require(api.load(filename=str(model_path)),"load teaching model")
-        manifest["actual_model_parameters"]=adapter.prepare(api,config)
-        if adapter.changes: manifest["model_changes"]=adapter.changes
-        require(api.save_as(filename=str(model_path)),"save case model")
-        note(run_dir,"Compiling case model")
-        require(api.compile(),"compile case model")
-        manifest["compilation_messages"]=str(api.last_compilation_messages())
-        cpd=api.get_compiled_model_file(str(model_path))
+        with _schematic(api,model_path,"load teaching model",manifest["cleanup_issues"]):
+            manifest["actual_model_parameters"]=adapter.prepare(api,config)
+            if adapter.changes: manifest["model_changes"]=adapter.changes
+            require(api.save_as(filename=str(model_path)),"save case model")
+            note(run_dir,"Compiling case model")
+            require(api.compile(),"compile case model")
+            manifest["compilation_messages"]=str(api.last_compilation_messages())
+            cpd=api.get_compiled_model_file(str(model_path))
         manifest["compiled_model"]=str(Path(cpd).relative_to(run_dir))
         require(hil.load_model(file=cpd,vhil_device=True),"load Virtual HIL")
         sources=[x for device in hil.get_sources() for x in device]
@@ -217,8 +269,14 @@ def execute_case(run_dir,config):
             if hil.is_simulation_running() is not True: raise RuntimeError("simulation stopped during capture")
             time.sleep(.05)
         capturing=False
-        if hil.timeout_occurred() or not buffer:
-            raise RuntimeError("waveform capture finished without complete data")
+        timeout=hil.timeout_occurred()
+        if timeout or not buffer:
+            try:
+                running=hil.is_simulation_running()
+            except Exception as exc:
+                running=f"unavailable ({exc})"
+            raise RuntimeError("waveform capture finished without complete data: "
+                               f"timeout_occurred={timeout}, buffer_len={len(buffer)}, running={running}")
         names,values,times=buffer[0]
         y=np.asarray(values,dtype=float);rel=np.asarray(times["x_data"],dtype=float)
         if list(names)!=list(adapter.signals) or y.shape!=(len(adapter.signals),n) or rel.shape!=(n,):
@@ -245,7 +303,8 @@ def execute_case(run_dir,config):
     except Exception as exc:
         manifest["error"]=f"{type(exc).__name__}: {exc}";note(run_dir,traceback.format_exc())
     finally:
-        manifest["cleanup_issues"]=cleanup(hil,started,capturing,run_dir) if hil is not None else []
+        if hil is not None:
+            cleanup(hil,started,capturing,run_dir,cpd=cpd,manifest=manifest)
         if manifest["cleanup_issues"]: manifest["status"]="error"
     try:
         if write_report is None:
